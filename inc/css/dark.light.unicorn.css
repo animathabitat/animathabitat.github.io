@@ -1316,6 +1316,14 @@ a.project-vignette:hover img {
 
 /*  7 - MEDIA - VIDEO  */
 
+.image-banner {
+
+    max-height: 36em;
+    object-fit: cover;
+    object-position: center;
+
+    }
+
 .video {
 
     width: 100%;
