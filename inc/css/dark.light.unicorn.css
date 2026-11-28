@@ -1045,7 +1045,7 @@ div.keeper-entries pre {
     margin: var( --em ) 0 0;
 
 }
-div.footnotes p.small:not( .clear-top, .gutter-side ) {
+div.footnotes p.small:not( .clear-top, .gutter ) {
 
     margin: 0.5em 0 0;
 
@@ -1152,26 +1152,9 @@ li.lineend,
 
 }
 
-.gutter,
-.gutter-side {
+.gutter {
 
     padding: 0 var( --em );
-
-}
-.gutter-tobo {
-
-    padding: var( --em ) 0;
-
-}
-.ref {
-
-    padding-top: var( --em );
-    padding-bottom: 0;
-
-}
-.gutter-ref {
-
-    padding: 0 var( --em-iii ) var( --em );
 
 }
 .gutter-small {
@@ -2282,12 +2265,6 @@ body#scene-three::-webkit-scrollbar-thumb { background: var( --glacier ); }
     div.vignette {
 
         padding: 0;
-
-        }
-
-    .gutter-ref {
-
-        padding: 0 1em 1em;
 
         }
 

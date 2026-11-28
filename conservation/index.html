@@ -2,7 +2,7 @@
 <html lang="en, fr">
 <head>
     <meta charset="UTF-8" />
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; child-src 'none'; font-src fonts.gstatic.com; img-src 'self'; script-src 'unsafe-inline'; style-src fonts.googleapis.com 'self' 'unsafe-inline';" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; child-src 'none'; font-src fonts.gstatic.com; img-src 'self'; script-src 'self' 'unsafe-inline'; style-src fonts.googleapis.com 'self' 'unsafe-inline';" />
     <meta name="google" content="notranslate" />
 
     <meta name="author" content="Dane Aleksander" />
@@ -18,6 +18,8 @@
 
         </style>
 
+    <link rel="preload" href="../inc/js/unicorn.js" as="script" />
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@200;500" />
@@ -32,7 +34,7 @@
     <nav>
         <ul class="page">
             <li class="crumb logo"><a href="../" title="Animat Habitat"><img alt="Animat Mark &ndash; Light &copy; Animat Habitat, 2015" class="logo" src="../inc/svg/animat.mark.1.1.1200.light.svg"/></a></li>
-            <li class="crumb active"><a><i>Conservation</i></a></li>
+            <li class="active crumb"><a><i>Conservation</i></a></li>
             <li class="right thin"><a onclick="toggle_language();" title="Animat Habitat, conservation."><font class="en">fr</font><font class="fr">en</font></a></li>
 
             </ul>
@@ -56,7 +58,7 @@
                 <ul class="titles">
 
                     <li>
-                        <h5><a onclick="toggle( aa_ex_earthgenome );">Earth Index</a></h5>
+                        <h5><a onclick="toggle( aa_ex_earthgenome, 'off-on' );">Earth Index</a></h5>
                         <div id="earth-genome">
                             <p><i><font class="en">An Earth observation foundational model to search satellite imagery for comparable visual patterns across geography and time. </font><font class="fr">Un modèle fondamental d'observation de la Terre permettant de rechercher des motifs visuels comparables à travers différentes zones géographiques et différentes périodes temporelles.</font></i></p>
                             <p class="linebreak">Earth Genome</p>
@@ -67,7 +69,7 @@
                         </li>
 
                     <li>
-                        <h5><a onclick="toggle( aa_ex_halfearthmap );">Half-Earth &ndash;&nbsp;<font class="en">Map </font><font class="fr">Carte</font></a></h5>
+                        <h5><a onclick="toggle( aa_ex_halfearthmap, 'off-on' );">Half-Earth &ndash;&nbsp;<font class="en">Map </font><font class="fr">Carte</font></a></h5>
                         <div id="half-earth">
                             <p><i><font class="en">A conservation initiative to protect half of the land and sea, to preserve biodiversity and maintain ecological balance on Earth. </font><font class="fr">Une initiative de conservation visant à protéger la moitié de la Terre, afin de préserver la biodiversité et de maintenir l'équilibre écologique sur la planète.</font></i></p>
                             <p class="linebreak">E O Wilson Biodiversity Foundation &middot;&nbsp;Half-Earth Project</p>
@@ -78,7 +80,7 @@
                         </li>
 
                     <li>
-                        <h5><a onclick="toggle( aa_ex_oneearth );">One Earth &ndash;&nbsp;<font class="en">Navigator </font><font class="fr">Navigateur</font></a></h5>
+                        <h5><a onclick="toggle( aa_ex_oneearth, 'off-on' );">One Earth &ndash;&nbsp;<font class="en">Navigator </font><font class="fr">Navigateur</font></a></h5>
                         <div id="one-earth">
                             <p><i><font class="en">A biogeographical framework based on bioregions to help reveal the underlying ecological fabric of life that surrounds us. </font><font class="fr">Un cadre biogéographique fondé sur des biorégions, visant à révéler la trame écologique sous-jacente de la vie qui nous entoure.</font></i></p>
                             <p class="linebreak">One Earth</p>
@@ -89,7 +91,7 @@
                         </li>
 
                     <li>
-                        <h5><a onclick="toggle( aa_ex_planetaryhealthcheck );"><font class="en">Planetary Health Check </font><font class="fr">Bilan de santé planétaire</font></a></h5>
+                        <h5><a onclick="toggle( aa_ex_planetaryhealthcheck, 'off-on' );"><font class="en">Planetary Health Check </font><font class="fr">Bilan de santé planétaire</font></a></h5>
                         <div id="planetary-health-check">
                             <p><i><font class="en">A visualization of the planetary boundaries that help keep our planet safe, healthy, and protect life on Earth. </font><font class="fr">Une visualisation des limites planétaires qui contribuent à maintenir notre planète sûre et en bonne santé, et à protéger la vie sur Terre.</font></i></p>
                             <p class="linebreak">Potsdam Institute for Climate Impact Research (PIK)</p>
@@ -100,7 +102,7 @@
                         </li>
 
                     <li>
-                        <h5><a onclick="toggle( aa_ex_protectedplanet );"><font class="en">Protected Planet </font><font class="fr">Planète protégée</font></a></h5>
+                        <h5><a onclick="toggle( aa_ex_protectedplanet, 'off-on' );"><font class="en">Protected Planet </font><font class="fr">Planète protégée</font></a></h5>
                         <div id="protected-planet">
                             <p><i><font class="en">A source of data on protected areas, collated from governments, non-governmental organizations, landowners and communities. </font><font class="fr">Une source de données sur les aires protégées, rassemblées auprès des gouvernements, des organisations non gouvernementales, des propriétaires fonciers et des communautés.</font></i></p>
                             <p class="linebreak">Protected Planet</p>
@@ -111,7 +113,7 @@
                         </li>
 
                     <li>
-                        <h5><a onclick="toggle( aa_ex_reforestationhub );"><font class="en">Reforestation Hub </font><font class="fr">Plateforme de reforestation</font></a></h5>
+                        <h5><a onclick="toggle( aa_ex_reforestationhub, 'off-on' );"><font class="en">Reforestation Hub </font><font class="fr">Plateforme de reforestation</font></a></h5>
                         <div id="reforestation-hub">
                             <p><i><font class="en">A partnership to map climate-friendly reforestation opportunities to restore the forest canopy for nature and for people. </font><font class="fr">Un partenariat visant à cartographier les opportunités de reboisement favorables au climat, afin de restaurer la canopée forestiere tant pour la nature que pour les êtres humains.</font></i></p>
                             <p class="linebreak">The Nature Conservancy &middot;&nbsp;et al</p>
@@ -128,7 +130,7 @@
                 <ul class="titles">
 
                     <li>
-                        <h5><a onclick="toggle( aa_ex_actgreenmap );">Act Green &ndash;&nbsp;<font class="en">Map </font><font class="fr">Carte</font></a></h5>
+                        <h5><a onclick="toggle( aa_ex_actgreenmap, 'off-on' );">Act Green &ndash;&nbsp;<font class="en">Map </font><font class="fr">Carte</font></a></h5>
                         <div id="act-green-map">
                             <p><i><font class="en">A modelling framework to monitor the available habitat for large-bodied, wide-ranging species at a continental scale in near real time. </font><font class="fr">Un cadre de modélisation permettant de suivre, à l'échelle continentale et en temps quasi réel, l'habitat disponible pour des espèces de grande taille aux aires de répartition étendues.</font></i></p>
                             <p class="linebreak">Wildlife Conservation Society (WCS) &middot;&nbsp;et al</p>
@@ -139,7 +141,7 @@
                         </li>
 
                     <li>
-                        <h5><a onclick="toggle( aa_ex_cms );"><font class="en">Atlas of Ungulate Migration </font><font class="fr">Atlas des migrations des ongulés</font></a></h5>
+                        <h5><a onclick="toggle( aa_ex_cms, 'off-on' );"><font class="en">Atlas of Ungulate Migration </font><font class="fr">Atlas des migrations des ongulés</font></a></h5>
                         <div id="conservation-of-migratory-species">
                             <p><i><font class="en">Ungulate migration maps based on tracking data, mapped to inform conservation planning, infrastructure development and policy making. </font><font class="fr">Cartes des migrations des ongulés, fondées sur des données de suivi, pour orienter la planification de la conservation, le développement des infrastructures et l'élaboration des politiques.</font></i></p>
                             <p class="linebreak">Convention on the Conservation of Migratory Species of Wild Animals (CMS)</p>
@@ -150,7 +152,7 @@
                         </li>
 
                     <li>
-                        <h5><a onclick="toggle( aa_ex_mapbiomas );"><font class="en">Biomass Map </font><font class="fr">Carte de la biomasse</font></a></h5>
+                        <h5><a onclick="toggle( aa_ex_mapbiomas, 'off-on' );"><font class="en">Biomass Map </font><font class="fr">Carte de la biomasse</font></a></h5>
                         <div id="map-biomas">
                             <p><i><font class="en">Multi-institutional data on land cover and land use to support the conservation and sustainable management of natural resources. </font><font class="fr">Une visualisation de données multi-institutionnelles sur l'occupation et l'utilisation des sols, destinées à soutenir la conservation et la gestion durable des ressources naturelles.</font></i></p>
                             <p class="linebreak">MapBiomas &ndash;<font class="en"> Indonesia &middot;&nbsp;South America</font><font class="fr">Indonésie &middot;&nbsp;Amérique du Sud</font></p>
@@ -161,7 +163,7 @@
                         </li>
 
                     <li>
-                        <h5><a onclick="toggle( aa_ex_unescositesnavigator );"><font class="en">Heritage Sites Navigator </font><font class="fr">Navigateur des Sites de l'UNESCO</font></a></h5>
+                        <h5><a onclick="toggle( aa_ex_unescositesnavigator, 'off-on' );"><font class="en">Heritage Sites Navigator </font><font class="fr">Navigateur des Sites de l'UNESCO</font></a></h5>
                         <div id="unesco-sites-navigator">
                             <p><i><font class="en">A geographic information system for biosphere reserves, heritage sites and geoparks, with climate event alerts and impact projections. </font><font class="fr">Un système d'information géographique destiné aux réserves de biosphère, aux sites du patrimoine et aux géoparcs, incluant des alertes sur les événements climatiques ainsi que des projections d'impacts.</font></i></p>
                             <p class="linebreak">United Nations Educational, Scientific and Cultural Organization (UNESCO)</p>
@@ -172,7 +174,7 @@
                         </li>
 
                     <li>
-                        <h5><a onclick="toggle( aa_ex_nativelanddigital );">Native Land Digital &ndash;&nbsp;<font class="en">Map </font><font class="fr">Carte</font></a></h5>
+                        <h5><a onclick="toggle( aa_ex_nativelanddigital, 'off-on' );">Native Land Digital &ndash;&nbsp;<font class="en">Map </font><font class="fr">Carte</font></a></h5>
                         <div id="native-land-digital">
                             <p><i><font class="en">An Indigenous-led space where the stories of land and waters are carried by those who walk in ancestral relationship with them. </font><font class="fr">Un espace dirigé par des Autochtones, où les récits liés aux terres et aux eaux sont portés par celles et ceux qui entretiennent avec elles une relation ancestrale.</font></i></p>
                             <p class="linebreak">Native Land Digital (NLD)</p>
@@ -183,7 +185,7 @@
                         </li>
 
                     <li>
-                        <h5><a onclick="toggle( aa_ex_natura2000 );">Natura 2000 &ndash;&nbsp;<font class="en">Network Viewer </font><font class="fr">Visualiseur</font></a></h5>
+                        <h5><a onclick="toggle( aa_ex_natura2000, 'off-on' );">Natura 2000 &ndash;&nbsp;<font class="en">Network Viewer </font><font class="fr">Visualiseur</font></a></h5>
                         <div id="natura-2000">
                             <p><i><font class="en">Search a network of natural areas for rare and threatened species across EU Member States, both on land and at sea. </font><font class="fr">Rechercher des espèces rares et en péril au sein d'un réseau d'espaces naturels dans les États membres de l'UE, aussi bien sur terre qu'en mer.</font></i></p>
                             <p class="linebreak">Biodiversity Information System for Europe (BISE) &middot;&nbsp;European Environment Agency (EEA) &middot;&nbsp;Natura 2000</p>
@@ -194,7 +196,7 @@
                         </li>
 
                     <li>
-                        <h5><a onclick="toggle( aa_ex_nusantaraatlas );"><font class="en">Nusantara Atlas </font><font class="fr">Atlas de Nusantara</font></a></h5>
+                        <h5><a onclick="toggle( aa_ex_nusantaraatlas, 'off-on' );"><font class="en">Nusantara Atlas </font><font class="fr">Atlas de Nusantara</font></a></h5>
                         <div id="nusantara-atlas">
                             <p><i><font class="en">An open-access tool for monitoring tropical forests and for tracking deforestation in palm oil and pulp-and-paper supply chains. </font><font class="fr">Un outil destiné à surveiller les forêts tropicales et à suivre la déforestation au sein des chaînes d'approvisionnement en huile de palme et en produits de la filière pâte et papier.</font></i></p>
                             <p class="linebreak">The Tree Map</p>
@@ -205,7 +207,7 @@
                         </li>
 
                     <li>
-                        <h5><a onclick="toggle( aa_ex_undergroundatlas );"><font class="en">Underground Atlas </font><font class="fr">Atlas souterrain</font></a></h5>
+                        <h5><a onclick="toggle( aa_ex_undergroundatlas, 'off-on' );"><font class="en">Underground Atlas </font><font class="fr">Atlas souterrain</font></a></h5>
                         <div id="underground-atlas">
                             <p><i><font class="en">Explore the mycorrhizal fungal networks of planet earth and help advocate for the protection of underground ecosystems. </font><font class="fr">Explorez les réseaux fongiques mycorhiziens de la planète et contribuez à plaider en faveur de la protection des écosystèmes souterrains.</font></i></p>
                             <p class="linebreak">Society for the Protection of Underground Networks (SPUN)</p>
@@ -216,7 +218,7 @@
                         </li>
 
                     <li>
-                        <h5><a onclick="toggle( aa_ex_wetlandatlas );"><font class="en">Wetland Atlas </font><font class="fr">Atlas des zones humides</font></a></h5>
+                        <h5><a onclick="toggle( aa_ex_wetlandatlas, 'off-on' );"><font class="en">Wetland Atlas </font><font class="fr">Atlas des zones humides</font></a></h5>
                         <div id="wetland-atlas">
                             <p><i><font class="en">Discover the dynamic ecosystems where water meets land, uncover where conservation and restoration can have the greatest impact. </font><font class="fr">Découvrez les écosystèmes dynamiques où l'eau rencontre la terre, et identifiez les lieux où la préservation et la restauration peuvent avoir le plus grand impact.</font></i></p>
                             <p class="linebreak">Wetlands International</p>
@@ -234,7 +236,18 @@
                 <ul class="lineend titles">
 
                     <li>
-                        <h5><a onclick="toggle( aa_ex_foodsystemsdashboard );"><font class="en">Food Systems Dashboard </font><font class="fr">Tableau de bord des systèmes alimentaires</font></a></h5>
+                        <h5><a onclick="toggle( aa_ex_skytruthmonitor, 'off-on' );"><font class="en">Cerulean Monitor </font><font class="fr">Moniteur céruléen</font></a></h5>
+                        <div id="sky-truth-monitor">
+                            <p><i><font class="en">Satellite and geospatial data-based tools to promote environmental accountability, climate action and biodiversity protection. </font><font class="fr">Outils en libre accès qui utilisent l’imagerie satellitaire et les données géospatiales pour éclairer la responsabilité environnementale, l’action climatique et la protection de la biodiversité.</font></i></p>
+                            <p class="linebreak">Sky Truth</p>
+                            <p class="linebreak lineend"><a class="overscore" href="../url/-org/skytruth/" target="_blank" title="Sky Truth">skytruth.org</a> &middot;&nbsp;<a class="overscore" href="../url/-org/skytruth-cerulean/" target="_blank" title="Sky Truth / Cerulean">/cerulean</a> &middot;&nbsp;<a class="overscore" href="../url/-org/skytruth-30-30/" target="_blank" title="Sky Truth / 30 x 30 Progress Tracker">/30x30</a></p>
+
+                            </div>
+
+                        </li>
+
+                    <li>
+                        <h5><a onclick="toggle( aa_ex_foodsystemsdashboard, 'off-on' );"><font class="en">Food Systems Dashboard </font><font class="fr">Tableau de bord des systèmes alimentaires</font></a></h5>
                         <div id="food-systems-dashboard">
                             <p><i><font class="en">A visualization of national and sub-national level data on complex food systems, with diagnostics for key indicators and meaningful outcomes. </font><font class="fr">Une visualisation de données à l'échelle nationale et infranationale sur des systèmes alimentaires complexes, assortie de diagnostics portant sur des indicateurs clés et des résultats significatifs.</font></i></p>
                             <p class="linebreak">Food Systems Countdown Initiative</p>
@@ -246,7 +259,7 @@
                         </li>
 
                     <li>
-                        <h5><a onclick="toggle( aa_ex_globalfishingportal );"><font class="en">Global Fishing Watch </font><font class="fr">Surveillance mondiale de la pêche</font></a></h5>
+                        <h5><a onclick="toggle( aa_ex_globalfishingportal, 'off-on' );"><font class="en">Global Fishing Watch </font><font class="fr">Surveillance mondiale de la pêche</font></a></h5>
                         <div id="global-fishing-portal">
                             <p><i><font class="en">A visualization and analysis of vessel-based human activity at sea to enable fair and sustainable use of our ocean. </font><font class="fr">Visualisation et analyse des activités humaines en mer liées aux navires, afin de permettre une utilisation équitable et durable de notre océan.</font></i></p>
                             <p class="linebreak">Global Fishing Watch</p>
@@ -257,7 +270,7 @@
                         </li>
 
                     <li>
-                        <h5><a onclick="toggle( aa_ex_akfasustainableworld );"><font class="en">Sustainable World </font><font class="fr">Un monde durable</font></a></h5>
+                        <h5><a onclick="toggle( aa_ex_akfasustainableworld, 'off-on' );"><font class="en">Sustainable World </font><font class="fr">Un monde durable</font></a></h5>
                         <div id="akfa-sustainable-world">
                             <p><i><font class="en">A way to explore global data that is accurate, age-appropriate, and adaptable across subject areas, from science to the humanities. </font><font class="fr">Un moyen d'explorer des données mondiales qui soit précis, adapté à l'age des utilisateurs et modulable selon les disciplines, des sciences aux sciences humaines.</font></i></p>
                             <p class="linebreak">Aga Khan Foundation Canada &middot;&nbsp;Canadian Geographic</p>
@@ -292,7 +305,7 @@
     <section>
         <article>
             <div class="clear-top text-center">
-                <h5 class="small letterhead"><font class="en">Literature</font><font class="fr">Littérature</font> &ndash; Nature</h5>
+                <h5 class="small letterhead"><font class="en">Periwinkle</font><font class="fr">Club de lecture</font> &ndash; <font class="en">Book Club</font><font class="fr">Bleu pervenche</font></h5>
 
                 <ul class="titles">
 
@@ -341,7 +354,7 @@
     <section class="single">
         <article>
             <div class="quote">
-                <p class="small"><font class="en">Recommended reading from a terribly partial book club. <a href="//periwinkle.blue/club/" target="blank" title="Bleu pervenche / Book Club">Read more</a>.</font><font class="fr">Lectures recommandées par le club de lecture &laquo;&nbsp;<a href="//periwinkle.blue/club/" target="blank" title="Bleu pervenche / Club de lecture">bleu pervenche</a>&nbsp;&raquo;&nbsp;.</font></p>
+                <p class="small"><font class="en">Recommended reading from a terribly partial book club. <a href="//periwinkle.blue/club/" target="blank" title="Bleu pervenche / Book Club">Read more</a>. </font><font class="fr">Lectures recommandées par le club de lecture &laquo;&nbsp;<a href="//periwinkle.blue/club/" target="blank" title="Bleu pervenche / Club de lecture">bleu pervenche</a>&nbsp;&raquo;&nbsp;.</font></p>
 
                 </div>
 
@@ -360,7 +373,7 @@
 
     <section class="single">
         <article>
-            <div class="clear-top letterend text-center">
+            <div class="clear-top text-center">
                 <h5 class="small letterhead"><font class="en">International Activism</font><font class="fr">Activisme international</font></h5>
 
                 <h5 class="linebreak lineend title">
@@ -391,11 +404,16 @@
 
                 <h5 class="small linebreak"><font class="en">International Union</font><font class="fr">Union internationale</font></h5>
 
-                <h5 class="linebreak title">
+                <h5 class="linebreak lineend title">
 
                     <a href="../url/-org/iucn/" title="International Union for Conservation of Nature (IUCN)" target="_blank"><font class="en">International&nbsp;Union&nbsp;for&nbsp;Conservation&nbsp;of&nbsp;Nature</font><font class="fr">Union&nbsp;Internationale&nbsp;pour&nbsp;la&nbsp;Conservation&nbsp;de&nbsp;la&nbsp;Nature</font></a>
 
                     </h5>
+
+                </div>
+
+            <div class="quote">
+                <p class="small"><font class="en">International organizations are listed without affilation or solicitation. </font><font class="fr">Ces organisations internationales sont répertoriées sans affiliation ni sollicitation.</font></p>
 
                 </div>
 
@@ -434,102 +452,53 @@
 
     </body>
 
+<script src="../inc/js/unicorn.js"></script>
+
 <script>
 
-    var r = document.querySelector( ":root" ),
-        toggle_fr = 0;
+    var r = document.querySelector( ":root" );
 
         r.style.setProperty( "--fr", "none" );
 
-    function toggle_language() {
+    var aa_ex_actgreenmap = "act-green-map",
+        aa_ex_akfasustainableworld = "akfa-sustainable-world",
+        aa_ex_cms = "conservation-of-migratory-species",
+        aa_ex_earthgenome = "earth-genome",
+        aa_ex_foodsystemsdashboard = "food-systems-dashboard",
+        aa_ex_globalfishingportal = "global-fishing-portal",
+        aa_ex_halfearthmap = "half-earth",
+        aa_ex_mapbiomas = "map-biomas",
+        aa_ex_nativelanddigital = "native-land-digital",
+        aa_ex_natura2000 = "natura-2000",
+        aa_ex_nusantaraatlas = "nusantara-atlas",
+        aa_ex_oneearth = "one-earth",
+        aa_ex_planetaryhealthcheck = "planetary-health-check",
+        aa_ex_protectedplanet = "protected-planet",
+        aa_ex_reforestationhub = "reforestation-hub",
+        aa_ex_skytruthmonitor = "sky-truth-monitor",
+        aa_ex_undergroundatlas = "underground-atlas";
+        aa_ex_unescositesnavigator = "unesco-sites-navigator",
+        aa_ex_wetlandatlas = "wetland-atlas";
 
-        if ( toggle_fr == 0 ) {
-
-            r.style.setProperty( "--fr", "inline" );
-            r.style.setProperty( "--en", "none" );
-            toggle_fr = 1;
-
-            } else {
-
-            r.style.setProperty( "--fr", "none" );
-            r.style.setProperty( "--en", "inline" );
-            toggle_fr = 0;
-
-            }
-
-        };
-
-    </script>
-
-<script>
-
-    var aa_ex_actgreenmap = document.getElementById( "act-green-map" );
-        aa_ex_actgreenmap.style.display = "none";
-
-    var aa_ex_akfasustainableworld = document.getElementById( "akfa-sustainable-world" );
-        aa_ex_akfasustainableworld.style.display = "none";
-
-    var aa_ex_cms = document.getElementById( "conservation-of-migratory-species" );
-        aa_ex_cms.style.display = "none";
-
-    var aa_ex_earthgenome = document.getElementById( "earth-genome" );
-        aa_ex_earthgenome.style.display = "none";
-
-    var aa_ex_foodsystemsdashboard = document.getElementById( "food-systems-dashboard" );
-        aa_ex_foodsystemsdashboard.style.display = "none";
-
-    var aa_ex_globalfishingportal = document.getElementById( "global-fishing-portal" );
-        aa_ex_globalfishingportal.style.display = "none";
-
-    var aa_ex_halfearthmap = document.getElementById( "half-earth" );
-        aa_ex_halfearthmap.style.display = "none";
-
-    var aa_ex_mapbiomas = document.getElementById( "map-biomas" );
-        aa_ex_mapbiomas.style.display = "none";
-
-    var aa_ex_nativelanddigital = document.getElementById( "native-land-digital" );
-        aa_ex_nativelanddigital.style.display = "none";
-
-    var aa_ex_natura2000 = document.getElementById( "natura-2000" );
-        aa_ex_natura2000.style.display = "none";
-
-    var aa_ex_nusantaraatlas = document.getElementById( "nusantara-atlas" );
-        aa_ex_nusantaraatlas.style.display = "none";
-
-    var aa_ex_oneearth = document.getElementById( "one-earth" );
-        aa_ex_oneearth.style.display = "none";
-
-    var aa_ex_planetaryhealthcheck = document.getElementById( "planetary-health-check" );
-        aa_ex_planetaryhealthcheck.style.display = "none";
-
-    var aa_ex_protectedplanet = document.getElementById( "protected-planet" );
-        aa_ex_protectedplanet.style.display = "none";
-
-    var aa_ex_reforestationhub = document.getElementById( "reforestation-hub" );
-        aa_ex_reforestationhub.style.display = "none";
-
-    var aa_ex_undergroundatlas = document.getElementById( "underground-atlas" );
-        aa_ex_undergroundatlas.style.display = "none";
-
-    var aa_ex_unescositesnavigator = document.getElementById( "unesco-sites-navigator" );
-        aa_ex_unescositesnavigator.style.display = "none";
-
-    var aa_ex_wetlandatlas = document.getElementById( "wetland-atlas" );
-        aa_ex_wetlandatlas.style.display = "none";
-
-    function toggle( aa_ex ) {
-
-        if ( aa_ex.style.display == "none" ) {
-
-            aa_ex.style.display = "block";
-
-            } else {
-
-            aa_ex.style.display = "none";
-
-            }
-
-        };
+        toggle( aa_ex_actgreenmap, "off" );
+        toggle( aa_ex_akfasustainableworld, "off" );
+        toggle( aa_ex_cms, "off" );
+        toggle( aa_ex_earthgenome, "off" );
+        toggle( aa_ex_foodsystemsdashboard, "off" );
+        toggle( aa_ex_globalfishingportal, "off" );
+        toggle( aa_ex_halfearthmap, "off" );
+        toggle( aa_ex_mapbiomas, "off" );
+        toggle( aa_ex_nativelanddigital, "off" );
+        toggle( aa_ex_natura2000, "off" );
+        toggle( aa_ex_nusantaraatlas, "off" );
+        toggle( aa_ex_oneearth, "off" );
+        toggle( aa_ex_planetaryhealthcheck, "off" );
+        toggle( aa_ex_protectedplanet, "off" );
+        toggle( aa_ex_reforestationhub, "off" );
+        toggle( aa_ex_skytruthmonitor, "off" );
+        toggle( aa_ex_undergroundatlas, "off" );
+        toggle( aa_ex_unescositesnavigator, "off" );
+        toggle( aa_ex_wetlandatlas, "off" );
 
     </script>
 
