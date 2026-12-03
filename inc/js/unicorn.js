@@ -132,7 +132,7 @@ function toggle( aa_ex, aa_ex_case ) {
 
         case "header" :
 
-            var aa_ex_a = toggle_tag( aa_ex_case );
+            var aa_ex_a = toggle_tag( aa_ex, aa_ex_case );
 
             scroll_view( aa_ex_a );
 
